@@ -27,6 +27,159 @@
             position: relative;
         }
 
+        /* ============ 开始页 ============ */
+        .start-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: linear-gradient(160deg, #eef3fb 0%, #e3ebf8 55%, #eaf1fe 100%);
+            display: flex;
+            overflow-y: auto;
+            padding: 24px 16px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .start-card {
+            margin: auto;
+            width: 100%;
+            max-width: 480px;
+            background: #ffffff;
+            border-radius: 26px;
+            padding: 34px 26px 28px;
+            box-shadow: 0 14px 46px rgba(44, 62, 90, 0.14);
+            text-align: center;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(18px) scale(0.97); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .start-emoji { font-size: 46px; line-height: 1; }
+
+        .start-title {
+            font-size: 27px;
+            font-weight: 800;
+            color: #1a2b4a;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+        .start-title span { color: #4f7df3; }
+
+        .start-desc {
+            font-size: 16px;
+            color: #7a8ba8;
+            line-height: 1.7;
+            margin-top: 12px;
+        }
+
+        .name-field { text-align: left; margin-top: 26px; }
+
+        .name-field label {
+            display: block;
+            font-size: 17px;
+            font-weight: 700;
+            color: #2c3e5a;
+            margin-bottom: 10px;
+        }
+
+        #nameSelect {
+            width: 100%;
+            font-size: 20px;
+            font-weight: 600;
+            color: #1a2b4a;
+            padding: 16px 18px;
+            padding-right: 46px;
+            border-radius: 16px;
+            border: 2px solid #dbe4f2;
+            background-color: #fafcff;
+            outline: none;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%234f7df3' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 18px center;
+            cursor: pointer;
+            transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+        }
+
+        #nameSelect:focus {
+            border-color: #4f7df3;
+            box-shadow: 0 0 0 4px rgba(79, 125, 243, 0.14);
+            background-color: #ffffff;
+        }
+
+        .start-btn {
+            width: 100%;
+            margin-top: 22px;
+            padding: 18px;
+            font-size: 21px;
+            font-weight: 700;
+            color: #ffffff;
+            border: none;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #4f7df3, #3861d9);
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(79, 125, 243, 0.35);
+            transition: transform 0.15s, box-shadow 0.15s, opacity 0.2s;
+            letter-spacing: 2px;
+        }
+
+        .start-btn:disabled {
+            background: #c9d4e6;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .start-btn:not(:disabled):active { transform: scale(0.97); }
+
+        .start-tip {
+            margin-top: 14px;
+            font-size: 15px;
+            color: #a0b0c8;
+            font-weight: 500;
+        }
+
+        .mini-board {
+            margin-top: 26px;
+            text-align: left;
+            border-top: 1px dashed #e3eaf5;
+            padding-top: 20px;
+        }
+
+        .mini-board-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #2c3e5a;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .mini-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 14px;
+            background: #f7faff;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            font-size: 16px;
+            color: #1a2b4a;
+            font-weight: 500;
+        }
+        .mini-row .m-rank { width: 28px; font-weight: 800; color: #4f7df3; }
+        .mini-row .m-name { flex: 1; }
+        .mini-row .m-score { font-weight: 800; color: #4f7df3; }
+
+        .mini-empty {
+            font-size: 15px;
+            color: #a0b0c8;
+            text-align: center;
+            padding: 8px 0;
+        }
+
         /* 倒计时 */
         .timer-wrap {
             text-align: center;
@@ -84,22 +237,28 @@
             color: #1a2b4a;
             letter-spacing: 1px;
         }
-        .header-title span {
-            color: #4f7df3;
-        }
+        .header-title span { color: #4f7df3; }
 
         .header-stats {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 14px;
             font-size: 17px;
             font-weight: 600;
             color: #2c3e5a;
             background: rgba(255, 255, 255, 0.8);
-            padding: 8px 24px;
+            padding: 8px 20px;
             border-radius: 30px;
             backdrop-filter: blur(4px);
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .header-stats .user-chip {
+            color: #4f7df3;
+            font-size: 16px;
+            background: #eaf1fe;
+            padding: 3px 12px;
+            border-radius: 20px;
         }
 
         .header-stats .score {
@@ -107,9 +266,7 @@
             font-size: 20px;
         }
 
-        .header-stats .group {
-            color: #7a8ba8;
-        }
+        .header-stats .group { color: #7a8ba8; }
 
         .questions-container {
             display: flex;
@@ -145,9 +302,8 @@
             color: #4a5a7a;
         }
 
-        /* 放大试题字号 */
         .q-text {
-            font-size: 21px;       /* 原来17px → 21px */
+            font-size: 21px;
             font-weight: 500;
             color: #1a2b4a;
             line-height: 1.75;
@@ -187,7 +343,7 @@
             background: #fafcff;
             cursor: pointer;
             transition: all 0.18s ease;
-            font-size: 18px;       /* 原15px → 18px */
+            font-size: 18px;
             color: #1a2b4a;
             font-weight: 450;
             user-select: none;
@@ -217,33 +373,25 @@
             background: #eaf1fe;
             box-shadow: 0 0 0 2px rgba(79, 125, 243, 0.2);
         }
-        .option.selected .label {
-            color: #4f7df3;
-        }
+        .option.selected .label { color: #4f7df3; }
 
         .option.correct-answer {
             border-color: #52c41a;
             background: #f0faf0;
         }
-        .option.correct-answer .label {
-            color: #52c41a;
-        }
+        .option.correct-answer .label { color: #52c41a; }
 
         .option.wrong-answer {
             border-color: #ff4d4f;
             background: #fdf0f0;
         }
-        .option.wrong-answer .label {
-            color: #ff4d4f;
-        }
+        .option.wrong-answer .label { color: #ff4d4f; }
 
         .option.show-correct {
             border-color: #52c41a;
             background: #f0faf0;
         }
-        .option.show-correct .label {
-            color: #52c41a;
-        }
+        .option.show-correct .label { color: #52c41a; }
 
         .option.disabled {
             cursor: default;
@@ -281,9 +429,7 @@
             gap: 8px;
         }
 
-        .feedback.show {
-            display: flex;
-        }
+        .feedback.show { display: flex; }
 
         .feedback.correct {
             color: #2b7a0e;
@@ -297,9 +443,7 @@
             border: 1px solid rgba(255, 77, 79, 0.25);
         }
 
-        .feedback .icon {
-            font-size: 20px;
-        }
+        .feedback .icon { font-size: 20px; }
 
         /* 结果界面 */
         .result-screen {
@@ -321,6 +465,17 @@
             border-radius: 40px;
             display: inline-block;
             margin-bottom: 16px;
+        }
+
+        .result-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #4f7df3;
+            background: #eaf1fe;
+            display: inline-block;
+            padding: 6px 22px;
+            border-radius: 30px;
+            margin-bottom: 14px;
         }
 
         .result-screen .big-score {
@@ -347,9 +502,94 @@
             display: inline-block;
         }
 
+        /* 排名卡片 */
+        .rank-card {
+            margin-top: 26px;
+            background: #f8fafd;
+            border-radius: 18px;
+            padding: 20px 18px;
+            text-align: left;
+            border: 1px solid #e8eef8;
+        }
+
+        .rank-head {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 23px;
+            font-weight: 800;
+            color: #1a2b4a;
+            margin-bottom: 6px;
+        }
+
+        .rank-sub {
+            text-align: center;
+            font-size: 15px;
+            color: #8899b0;
+            margin-bottom: 14px;
+        }
+
+        .rank-tip {
+            text-align: center;
+            font-size: 15px;
+            color: #4f7df3;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .rank-list {
+            max-height: 320px;
+            overflow-y: auto;
+            padding-right: 6px;
+        }
+
+        .rank-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            background: #ffffff;
+            font-size: 17px;
+            color: #2c3e5a;
+            font-weight: 500;
+            border: 2px solid transparent;
+        }
+
+        .rank-row.me {
+            background: #eaf1fe;
+            border-color: #4f7df3;
+            color: #1a2b4a;
+            font-weight: 700;
+        }
+
+        .rank-row .rk {
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #e8ecf1;
+            color: #4a5a7a;
+            font-size: 15px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rank-row.me .rk { background: #4f7df3; color: #fff; }
+        .rank-row.top1 .rk { background: linear-gradient(135deg, #ffb700, #ff8a00); color: #fff; }
+        .rank-row.top2 .rk { background: linear-gradient(135deg, #b8c6d8, #8fa3bd); color: #fff; }
+        .rank-row.top3 .rk { background: linear-gradient(135deg, #e3a05a, #c9803a); color: #fff; }
+
+        .rank-row .nm { flex: 1; }
+        .rank-row .sc { font-weight: 800; color: #4f7df3; }
+
         .result-screen .restart-btn, .result-screen .review-btn {
             margin-top: 28px;
-            padding: 16px 44px;
+            padding: 16px 40px;
             border: none;
             background: #4f7df3;
             color: #fff;
@@ -367,12 +607,8 @@
             box-shadow: 0 4px 14px rgba(44, 62, 90, 0.35);
         }
 
-        .result-screen .restart-btn:hover {
-            background: #3861d9;
-        }
-        .result-screen .review-btn:hover {
-            background: #1e2b3c;
-        }
+        .result-screen .restart-btn:hover { background: #3861d9; }
+        .result-screen .review-btn:hover { background: #1e2b3c; }
 
         .switch-btn {
             position: fixed;
@@ -388,7 +624,7 @@
             font-size: 30px;
             cursor: pointer;
             transition: all 0.25s ease;
-            display: flex;
+            display: none;
             align-items: center;
             justify-content: center;
             z-index: 999;
@@ -396,12 +632,8 @@
             user-select: none;
         }
 
-        .switch-btn:hover {
-            transform: scale(1.05);
-        }
-        .switch-btn:active {
-            transform: scale(0.92);
-        }
+        .switch-btn:hover { transform: scale(1.05); }
+        .switch-btn:active { transform: scale(0.92); }
 
         .switch-label {
             position: fixed;
@@ -419,6 +651,7 @@
             z-index: 998;
             letter-spacing: 0.3px;
             pointer-events: none;
+            display: none;
         }
 
         .footer-progress {
@@ -488,20 +721,47 @@
             font-size: 16px;
             color: #4a5a7a;
         }
-        .review-item .r-opt {
-            padding: 4px 0;
-        }
+        .review-item .r-opt { padding: 4px 0; }
 
         @media (max-width: 480px) {
             body { padding: 12px 12px 90px 12px; }
             .q-text { font-size: 19px; }
             .option { font-size: 17px; padding: 12px 16px; }
+            .result-screen { padding: 30px 20px; }
             .result-screen .big-score { font-size: 54px; }
+            .start-card { padding: 28px 20px 24px; }
+            .start-title { font-size: 23px; }
         }
     </style>
 </head>
 <body>
-    <div class="app" id="app">
+
+    <!-- ================= 首页：姓名选择 ================= -->
+    <div class="start-screen" id="startScreen">
+        <div class="start-card">
+            <div class="start-emoji">📚</div>
+            <div class="start-title">政治<span>基础过关</span> · 随机 50 题</div>
+            <p class="start-desc">
+                限时 10 分钟，时间到自动交卷计分，<br>
+                并显示你在所有已测试同学中的排名。
+            </p>
+
+            <div class="name-field">
+                <label for="nameSelect">👤 请选择测试人姓名</label>
+                <select id="nameSelect">
+                    <option value="">— 请选择姓名 —</option>
+                </select>
+            </div>
+
+            <button class="start-btn" id="startBtn" disabled>开 始 答 题</button>
+            <div class="start-tip" id="startTip">请先选择你的姓名</div>
+
+            <div class="mini-board" id="miniBoard"></div>
+        </div>
+    </div>
+
+    <!-- ================= 答题区 ================= -->
+    <div class="app" id="app" style="display:none">
         <div class="timer-wrap">
             <div id="timerContainer">10:00</div>
             <div class="timer-status" id="timerStatus">⏳ 等待开始...</div>
@@ -510,6 +770,7 @@
         <div class="header">
             <div class="header-title">📚 政治<span>基础过关</span></div>
             <div class="header-stats">
+                <span class="user-chip" id="userDisplay">👤 —</span>
                 <span class="group" id="groupDisplay">1 / 25</span>
                 <span>🏆</span>
                 <span class="score" id="scoreDisplay">0</span>
@@ -527,7 +788,17 @@
     </button>
 
     <script>
-        // ========== 题库（70题，保持不变） ==========
+        /* ================= 姓名列表 ================= */
+        const NAMES = [
+            '王麒棪','张雅欣','刘鑫朵','李依诺','宋鑫怡','何思诺','杨玉言','张梦圆','奚悦鑫','王嘉玥',
+            '魏凡哲','步明翰','李思音','梁雨荨','申童锦','石天琪','李梦瑶','代佳展','高靖博','杨思涵',
+            '牛欣怡','郭云哲','李岚宇','高旭阳','李思洋','黄淳悦','张佳媛','郭欣尧','史政阳','刘芊妤',
+            '冯子菱','武嘉怡','栗梦佳','郑东珅','马睿言','杨煜瑶','乔桢彭','张梦涵','汤智捷','路凤仪',
+            '刘雪辰','栗逸轩','赵梓雅','胡婕钰','张浩天','杨小丫','申奕萱','韩格格','吴晔含','郑泽浩',
+            '李昀泽','刘伊诺','程汉蓝'
+        ];
+
+        /* ================= 题库（70题） ================= */
         const FULL_BANK = [
             { id: 1, question: '马克思主义由三部分组成，除了马克思主义哲学、马克思主义政治经济学，还有（  ）', options: ['科学社会主义', '空想社会主义', '辩证唯物主义', '历史唯物主义'], answer: [0], type: 'single' },
             { id: 2, question: '马克思主义哲学的思想来源是（  ）', options: ['英国古典政治经济学', '德国古典哲学', '法国空想社会主义', '英国古典哲学'], answer: [1], type: 'single' },
@@ -601,6 +872,7 @@
             { id: 70, question: '（多选）下列属于我国政治制度体系的有（  ）', options: ['人民代表大会制度', '基层群众自治制度', '党领导的多党合作制', '民族区域自治制度'], answer: [0, 1, 2, 3], type: 'multi' },
         ];
 
+        /* ================= 工具函数 ================= */
         function shuffleArray(arr) {
             for (let i = arr.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -609,6 +881,13 @@
             return arr;
         }
 
+        function escapeHtml(s) {
+            return String(s).replace(/[&<>"']/g, c => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+        }
+
+        /* ================= 抽题 ================= */
         const shuffled = shuffleArray([...FULL_BANK]);
         const SELECTED = shuffled.slice(0, 50).map((item, index) => ({
             ...item,
@@ -620,15 +899,26 @@
         const PER_GROUP = 2;
         const TOTAL_GROUPS = TOTAL / PER_GROUP;
 
-        const container = document.getElementById('questionsContainer');
-        const groupDisplay = document.getElementById('groupDisplay');
-        const scoreDisplay = document.getElementById('scoreDisplay');
-        const switchBtn = document.getElementById('switchBtn');
-        const switchLabel = document.getElementById('switchLabel');
-        const footerProgress = document.getElementById('footerProgress');
-        const timerDisplay = document.getElementById('timerContainer');
-        const timerStatus = document.getElementById('timerStatus');
+        /* ================= DOM ================= */
+        const startScreen   = document.getElementById('startScreen');
+        const nameSelect    = document.getElementById('nameSelect');
+        const startBtn      = document.getElementById('startBtn');
+        const startTip      = document.getElementById('startTip');
+        const miniBoard     = document.getElementById('miniBoard');
 
+        const appEl         = document.getElementById('app');
+        const container     = document.getElementById('questionsContainer');
+        const groupDisplay  = document.getElementById('groupDisplay');
+        const scoreDisplay  = document.getElementById('scoreDisplay');
+        const userDisplay   = document.getElementById('userDisplay');
+        const switchBtn     = document.getElementById('switchBtn');
+        const switchLabel   = document.getElementById('switchLabel');
+        const footerProgress= document.getElementById('footerProgress');
+        const timerDisplay  = document.getElementById('timerContainer');
+        const timerStatus   = document.getElementById('timerStatus');
+
+        /* ================= 状态 ================= */
+        let currentUser = '';
         let currentGroupIndex = 0;
         let score = 0;
         let answered = new Array(TOTAL).fill(false);
@@ -640,6 +930,44 @@
         let isTimerStarted = false;
         let isTimeUp = false;
 
+        /* ================= 成绩存储（localStorage） ================= */
+        const STORAGE_KEY = 'politics_quiz_rank_v1';
+
+        function loadRecords() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return {};
+                const obj = JSON.parse(raw);
+                return (obj && typeof obj === 'object') ? obj : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveRecords(rec) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(rec));
+            } catch (e) {
+                console.warn('本地存储写入失败：', e);
+            }
+        }
+
+        /** 记录成绩：同名只保留最好成绩 */
+        function saveRecord() {
+            if (!currentUser) return;
+            const rec = loadRecords();
+            const prev = rec[currentUser];
+            const now = Date.now();
+            if (!prev || score > (prev.score || 0)) {
+                rec[currentUser] = { score: score, total: TOTAL, updatedAt: now };
+            } else {
+                prev.lastScore = score;
+                prev.lastUpdatedAt = now;
+            }
+            saveRecords(rec);
+        }
+
+        /* ================= 计时器 ================= */
         function updateTimerDisplay() {
             const mins = Math.floor(timeLeft / 60);
             const secs = timeLeft % 60;
@@ -673,15 +1001,34 @@
             timerStatus.textContent = '⏹️ 已交卷';
         }
 
+        /* ================= 交卷：把已选但未判的题判掉 ================= */
+        function finalizePending() {
+            let changed = false;
+            for (let i = 0; i < TOTAL; i++) {
+                if (!answered[i]) {
+                    const selected = userSelections[i];
+                    if (selected && selected.length > 0) {
+                        if (isAnswerCorrect(SELECTED[i], selected)) score++;
+                        answered[i] = true;
+                        changed = true;
+                    }
+                }
+            }
+            if (changed) updateScore();
+        }
+
         function handleTimeUp() {
             if (isTimeUp) return;
             isTimeUp = true;
             stopTimer();
             timerStatus.textContent = '⏰ 时间到！';
+            finalizePending();
             isFinished = true;
+            saveRecord();
             renderResultScreen(true);
         }
 
+        /* ================= 进度与分数 ================= */
         function renderProgress() {
             footerProgress.innerHTML = '';
             for (let i = 0; i < TOTAL_GROUPS; i++) {
@@ -711,6 +1058,7 @@
             return true;
         }
 
+        /* ================= 渲染题目 ================= */
         function renderGroup(groupIdx, animate = true) {
             if (isFinished) {
                 renderResultScreen(false);
@@ -770,7 +1118,7 @@
                             if (q.answer.includes(optIndex)) opt.classList.add('show-correct');
                         }
                     } else {
-                        opt.addEventListener('click', function(e) {
+                        opt.addEventListener('click', function () {
                             if (this.classList.contains('disabled') || isTimeUp) return;
                             if (!isTimerStarted) startTimer();
                             toggleOption(this, q, globalIdx);
@@ -789,7 +1137,9 @@
                     feedback.classList.add('show');
                     feedback.classList.add(correct ? 'correct' : 'wrong');
                     const correctStr = q.answer.map(idx => labels[idx]).join('、');
-                    feedback.innerHTML = correct ? '<span class="icon">✅</span> 回答正确！' : `<span class="icon">❌</span> 正确答案：<strong>${correctStr}</strong>`;
+                    feedback.innerHTML = correct
+                        ? '<span class="icon">✅</span> 回答正确！'
+                        : `<span class="icon">❌</span> 正确答案：<strong>${correctStr}</strong>`;
                 }
                 card.appendChild(feedback);
 
@@ -841,9 +1191,12 @@
                 }
                 userSelections[globalIdx] = currentSelected;
             }
-            if (userSelections[globalIdx] && userSelections[globalIdx].length === 0) userSelections[globalIdx] = null;
+            if (userSelections[globalIdx] && userSelections[globalIdx].length === 0) {
+                userSelections[globalIdx] = null;
+            }
         }
 
+        /* ================= 提交与切换 ================= */
         function submitGroup() {
             const [idx1, idx2] = getGroupIndices(currentGroupIndex);
             let allAnswered = true;
@@ -882,11 +1235,13 @@
             if (isFinished) return;
             const success = submitGroup();
             if (!success) return;
+
             if (currentGroupIndex === TOTAL_GROUPS - 1) {
                 const allDone = answered.every(v => v === true);
                 if (allDone) {
                     isFinished = true;
                     stopTimer();
+                    saveRecord();
                     renderResultScreen(false);
                     return;
                 } else {
@@ -899,7 +1254,69 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // 显示错题列表
+        /* ================= 排名计算 ================= */
+        function getRanking() {
+            const rec = loadRecords();
+            const entries = Object.keys(rec).map(n => ({
+                name: n,
+                score: rec[n].score || 0,
+                updatedAt: rec[n].updatedAt || 0
+            }));
+            entries.sort((a, b) => b.score - a.score || a.updatedAt - b.updatedAt);
+            const ranks = entries.map(e => entries.filter(x => x.score > e.score).length + 1);
+            return { entries, ranks };
+        }
+
+        function buildRankCard() {
+            const { entries, ranks } = getRanking();
+            const rec = loadRecords();
+            const best = rec[currentUser] ? (rec[currentUser].score || 0) : score;
+            const myRank = entries.filter(e => e.score > best).length + 1;
+            const totalPeople = entries.length;
+
+            const card = document.createElement('div');
+            card.className = 'rank-card';
+
+            const head = document.createElement('div');
+            head.className = 'rank-head';
+            head.textContent = `🏅 第 ${myRank} 名 / 共 ${totalPeople} 人`;
+            card.appendChild(head);
+
+            const sub = document.createElement('div');
+            sub.className = 'rank-sub';
+            sub.textContent = `在所有已测试同学中的排名（按最好成绩统计）`;
+            card.appendChild(sub);
+
+            if (best > score) {
+                const tip = document.createElement('div');
+                tip.className = 'rank-tip';
+                tip.textContent = `本次得分 ${score} 分，你的历史最好成绩为 ${best} 分`;
+                card.appendChild(tip);
+            }
+
+            const list = document.createElement('div');
+            list.className = 'rank-list';
+            entries.forEach((e, i) => {
+                const r = ranks[i];
+                const row = document.createElement('div');
+                let cls = 'rank-row';
+                if (e.name === currentUser) cls += ' me';
+                if (r === 1) cls += ' top1';
+                else if (r === 2) cls += ' top2';
+                else if (r === 3) cls += ' top3';
+                row.className = cls;
+                row.innerHTML =
+                    `<span class="rk">${r}</span>` +
+                    `<span class="nm">${escapeHtml(e.name)}</span>` +
+                    `<span class="sc">${e.score} 分</span>`;
+                list.appendChild(row);
+            });
+            card.appendChild(list);
+
+            return card;
+        }
+
+        /* ================= 错题重看 ================= */
         function renderWrongReview() {
             container.innerHTML = '';
             const div = document.createElement('div');
@@ -987,9 +1404,12 @@
             footerProgress.innerHTML = '';
         }
 
+        /* ================= 结果页 ================= */
         function renderResultScreen(isTimeUpTrigger = false) {
             container.innerHTML = '';
             stopTimer();
+            if (isTimeUpTrigger) timerStatus.textContent = '⏰ 时间到！';
+            else timerStatus.textContent = '⏹️ 已交卷';
 
             const div = document.createElement('div');
             div.className = 'result-screen';
@@ -1001,6 +1421,13 @@
                 div.appendChild(badge);
             }
 
+            if (currentUser) {
+                const who = document.createElement('div');
+                who.className = 'result-name';
+                who.textContent = `👤 ${currentUser}`;
+                div.appendChild(who);
+            }
+
             const bigScore = document.createElement('div');
             bigScore.className = 'big-score';
             bigScore.textContent = score;
@@ -1009,7 +1436,7 @@
             const label = document.createElement('div');
             label.className = 'label';
             const answeredCount = answered.filter(v => v === true).length;
-            label.textContent = `已答 ${answeredCount} / ${TOTAL} 题 · 总分`;
+            label.textContent = `已答 ${answeredCount} / ${TOTAL} 题 · 本次总分`;
             div.appendChild(label);
 
             if (score >= 45) {
@@ -1024,7 +1451,9 @@
                 div.appendChild(fail);
             }
 
-            // 错题重看按钮 (新增)
+            // 排名卡片
+            if (currentUser) div.appendChild(buildRankCard());
+
             const reviewBtn = document.createElement('button');
             reviewBtn.className = 'review-btn';
             reviewBtn.textContent = '📖 错题重看';
@@ -1033,7 +1462,7 @@
 
             const restartBtn = document.createElement('button');
             restartBtn.className = 'restart-btn';
-            restartBtn.textContent = '🔄 重新开始';
+            restartBtn.textContent = '🔄 返回首页';
             restartBtn.addEventListener('click', resetGame);
             div.appendChild(restartBtn);
 
@@ -1044,6 +1473,82 @@
             footerProgress.innerHTML = '';
         }
 
+        /* ================= 首页排行榜 ================= */
+        function updateMiniBoard() {
+            const { entries } = getRanking();
+            miniBoard.innerHTML = '';
+
+            const title = document.createElement('div');
+            title.className = 'mini-board-title';
+            title.textContent = entries.length > 0
+                ? `🏆 已测试 ${entries.length} 人 · 成绩排行`
+                : '🏆 排行榜';
+            miniBoard.appendChild(title);
+
+            if (entries.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'mini-empty';
+                empty.textContent = '还没有人测试，快来当第一个吧！';
+                miniBoard.appendChild(empty);
+                return;
+            }
+
+            entries.slice(0, 10).forEach((e, i) => {
+                const row = document.createElement('div');
+                row.className = 'mini-row';
+                row.innerHTML =
+                    `<span class="m-rank">${i + 1}</span>` +
+                    `<span class="m-name">${escapeHtml(e.name)}</span>` +
+                    `<span class="m-score">${e.score} 分</span>`;
+                miniBoard.appendChild(row);
+            });
+
+            if (entries.length > 10) {
+                const more = document.createElement('div');
+                more.className = 'mini-empty';
+                more.textContent = `… 还有 ${entries.length - 10} 位同学`;
+                miniBoard.appendChild(more);
+            }
+        }
+
+        /* ================= 开始答题 ================= */
+        function beginQuiz() {
+            const name = nameSelect.value;
+            if (!name) return;
+            currentUser = name;
+
+            // 重置所有答题状态
+            if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+            timeLeft = 600;
+            isTimerStarted = false;
+            isTimeUp = false;
+            score = 0;
+            answered = new Array(TOTAL).fill(false);
+            userSelections = new Array(TOTAL).fill(null);
+            currentGroupIndex = 0;
+            isFinished = false;
+
+            updateTimerDisplay();
+            timerDisplay.classList.remove('warning');
+            timerStatus.textContent = '⏳ 答题中...';
+            updateScore();
+
+            userDisplay.textContent = `👤 ${currentUser}`;
+
+            startScreen.style.display = 'none';
+            appEl.style.display = 'block';
+            switchBtn.style.display = 'flex';
+            switchLabel.style.display = 'block';
+            switchLabel.textContent = '下一组';
+
+            renderGroup(0, false);
+            document.querySelectorAll('.question-card').forEach(c => c.style.opacity = '1');
+            window.scrollTo({ top: 0 });
+
+            startTimer();
+        }
+
+        /* ================= 返回首页 ================= */
         function resetGame() {
             if (timerInterval) {
                 clearInterval(timerInterval);
@@ -1052,30 +1557,57 @@
             timeLeft = 600;
             isTimerStarted = false;
             isTimeUp = false;
-            updateTimerDisplay();
-            timerStatus.textContent = '⏳ 等待开始...';
-            timerDisplay.classList.remove('warning');
-
             score = 0;
             answered = new Array(TOTAL).fill(false);
             userSelections = new Array(TOTAL).fill(null);
             currentGroupIndex = 0;
             isFinished = false;
+            currentUser = '';
 
-            switchBtn.style.display = 'flex';
-            switchLabel.style.display = 'block';
+            updateTimerDisplay();
+            timerDisplay.classList.remove('warning');
+            timerStatus.textContent = '⏳ 等待开始...';
             updateScore();
-            renderGroup(0, true);
+
+            container.innerHTML = '';
+            footerProgress.innerHTML = '';
+            groupDisplay.textContent = '1 / 25';
+
+            appEl.style.display = 'none';
+            switchBtn.style.display = 'none';
+            switchLabel.style.display = 'none';
+
+            startScreen.style.display = 'flex';
+            nameSelect.value = '';
+            startBtn.disabled = true;
+            startTip.textContent = '请先选择你的姓名';
+
+            updateMiniBoard();
+            window.scrollTo({ top: 0 });
         }
 
+        /* ================= 初始化 ================= */
         function init() {
-            renderGroup(0, false);
-            document.querySelectorAll('.question-card').forEach(c => c.style.opacity = '1');
-            updateScore();
-            renderProgress();
-            updateTimerDisplay();
+            // 填充姓名下拉
+            NAMES.forEach(n => {
+                const opt = document.createElement('option');
+                opt.value = n;
+                opt.textContent = n;
+                nameSelect.appendChild(opt);
+            });
 
-            switchBtn.addEventListener('click', function(e) {
+            nameSelect.addEventListener('change', () => {
+                const v = nameSelect.value;
+                startBtn.disabled = !v;
+                startTip.textContent = v ? `当前测试人：${v}` : '请先选择你的姓名';
+            });
+
+            startBtn.addEventListener('click', () => {
+                if (!nameSelect.value) return;
+                beginQuiz();
+            });
+
+            switchBtn.addEventListener('click', function (e) {
                 e.preventDefault();
                 if (isFinished) return;
                 nextGroup();
@@ -1084,13 +1616,22 @@
             document.addEventListener('keydown', (e) => {
                 if (e.code === 'Space' || e.code === 'ArrowRight') {
                     e.preventDefault();
-                    if (!isFinished) switchBtn.click();
+                    if (!isFinished && switchBtn.style.display !== 'none') {
+                        switchBtn.click();
+                    }
                 }
             });
+
+            updateTimerDisplay();
+            timerStatus.textContent = '⏳ 等待开始...';
+            switchBtn.style.display = 'none';
+            switchLabel.style.display = 'none';
+            updateMiniBoard();
+
+            console.log('📚 政治基础过关随机50题（姓名版）已启动。');
         }
 
         init();
-        console.log('📚 政治基础过关随机50题（放大版）已启动，支持错题重看。');
     </script>
 </body>
 </html>
